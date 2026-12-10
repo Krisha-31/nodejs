@@ -74,11 +74,11 @@ JWT Bearer Token is required for protected attendance APIs.
 All APIs are tested using Postman.
 
 ##📷 Screenshoots
-![screenshot](assets/Attendancefiltering.png)
+![screenshot](assets/Register.png)
 ![screenshot](assets/Facultylogin.png)
 ![screenshot](assets/MarkAttendance.png)
-![screenshot](assets/Register.png)
 ![screenshot](assets/Today'sAttendance.png)
+![screenshot](assets/Attendancefiltering.png)
 
 ## Project Demo Video
 
