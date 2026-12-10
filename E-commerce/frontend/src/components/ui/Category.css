@@ -1,0 +1,94 @@
+/* Category section - self-contained (no other CSS file needed) */
+
+.category {
+  --brand: #6ebdf5;
+  --brand-dark: #55a9e6;
+  --ink: #222;
+  --panel: #f6f6f6;
+
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+  padding: 2rem 0 1.5rem;
+}
+
+/* ---------- Card: image + links ---------- */
+.category-card {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 4vw, 3.4rem);
+}
+
+.category-card__media {
+  display: block;
+  flex: 0 0 clamp(120px, 41%, 303px);
+  aspect-ratio: 1 / 1;
+  background: var(--panel);
+}
+
+.category-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-card__list li {
+  line-height: 36px;
+}
+
+.category-card__list a,
+.category-card__all {
+  color: var(--ink);
+  font-size: 1.1rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.category-card__list a:hover,
+.category-card__all:hover {
+  color: var(--brand);
+}
+
+/* "See All" with underline */
+.category-card__all {
+  display: inline-block;
+  margin-top: 1.7rem;
+  border-bottom: 1px solid currentColor;
+  line-height: 1.15;
+}
+
+/* ---------- "See all categories" button ---------- */
+.category-more,
+.category-more:hover {
+  display: inline-block;
+  padding: 1.15rem 2.8rem;
+  border-radius: 3px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.category-more:hover {
+  background: var(--brand-dark);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 575.98px) {
+  .category-card__list li {
+    line-height: 30px;
+  }
+  .category-card__list a,
+  .category-card__all {
+    font-size: 0.95rem;
+  }
+}

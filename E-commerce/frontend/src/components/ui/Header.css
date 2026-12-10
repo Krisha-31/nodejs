@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+.site-header {
+  --brand: #6ebdf5;
+  --brand-dark: #55a9e6;
+  --ink: #111;
+  --field-bg: #f6f6f6;
+
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+/* ---------- Top bar ---------- */
+.top-bar {
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.top-bar__link,
+.top-bar__link:hover,
+.top-bar__link:focus {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0;
+}
+
+.top-bar__link:hover {
+  color: var(--brand);
+}
+
+.currency-toggle {
+  display: inline-flex;
+  align-items: center;
+  box-shadow: none !important;
+}
+
+.currency-toggle::after {
+  margin-left: 0.4rem;
+}
+
+/* ---------- Logo / search / cart ---------- */
+.main-bar {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.site-logo {
+  width: 58px;
+  height: 58px;
+  display: block;
+}
+
+.search-form {
+  max-width: 950px;
+}
+
+.search-form__input {
+  height: 55px;
+  background: var(--field-bg);
+  border: 0;
+  border-radius: 0;
+  font-size: 1rem;
+  padding-left: 1rem;
+}
+
+.search-form__input:focus {
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.search-form__btn,
+.search-form__btn:active {
+  height: 55px;
+  min-width: 163px;
+  background: var(--brand);
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.search-form__btn:hover,
+.search-form__btn:focus {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+.cart-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cart-link:hover {
+  color: var(--brand);
+}
+
+.cart-link__count {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* ---------- Main navigation ---------- */
+.main-nav {
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.main-nav .nav-link {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.main-nav .nav-link:hover,
+.main-nav .nav-link.active {
+  color: var(--brand);
+}
+
+@media (max-width: 991.98px) {
+  .main-nav .navbar-toggler {
+    border-color: var(--brand);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .top-bar {
+    font-size: 0.7rem;
+  }
+  .search-form__btn {
+    min-width: 110px;
+  }
+}
+
+/* ---------- Page width (applies to header, hero and footer) ---------- */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1487px;
+  }
+}
+
+@media (min-width: 992px) {
+  .main-nav .navbar-nav {
+    margin-left: -2.5rem;
+    margin-right: -0.9rem;
+  }
+}

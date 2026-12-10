@@ -1,0 +1,174 @@
+/* Find the perfect gift - self-contained (no other CSS file needed) */
+
+.gift {
+  --brand: #6ebdf5;
+  --ink: #111;
+
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+  padding: 3rem 0 4rem;
+}
+
+.gift__title {
+  margin: 0 0 2.6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- Layout ---------- */
+.gift-grid {
+  display: grid;
+  grid-template-columns: 838fr 588fr;
+  column-gap: clamp(0.75rem, 2.5vw, 37px);
+}
+
+/* Left block keeps the design's proportions: two rows of equal height */
+.gift-left {
+  display: grid;
+  grid-template-columns: 458fr 343fr;
+  grid-template-rows: 344fr 344fr;
+  gap: clamp(0.75rem, 2.5vw, 37px) clamp(0.6rem, 2.2vw, 32px);
+  aspect-ratio: 838 / 725;
+}
+
+.gift-right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Tiles ---------- */
+.gift-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #efefef;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gift-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gift-tile:hover img {
+  transform: scale(1.04);
+}
+
+.gift-tile--wide {
+  grid-column: 1 / -1;
+}
+
+.gift-tile--tall {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ---------- White label on the tiles ---------- */
+.gift-label {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  font-size: clamp(1rem, 1.65vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.gift-label--beauty {
+  right: 5.46%;
+  left: 5.46%;
+  height: 23.8%;
+  padding: 0 17.7% 0.4rem;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.gift-label--trendy {
+  right: 3.2%;
+  left: 2.9%;
+  height: 16%;
+  padding: 0 0.5rem;
+}
+
+.gift-label--electronics {
+  right: 8.2%;
+  left: 8.2%;
+  height: 18.3%;
+  padding: 0 1rem;
+}
+
+/* ---------- Caption under the tall image ---------- */
+.gift-caption {
+  flex: 0 0 4.9rem;
+  padding-top: 1rem;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.gift-caption:hover {
+  color: var(--brand);
+}
+
+/* ---------- Mobile: everything stacked ---------- */
+@media (max-width: 767.98px) {
+  .gift {
+    padding: 2rem 0 2.5rem;
+  }
+
+  .gift__title {
+    margin-bottom: 1.5rem;
+  }
+
+  .gift-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+  }
+
+  .gift-left {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    aspect-ratio: auto;
+    gap: 1rem;
+  }
+
+  .gift-tile--beauty {
+    aspect-ratio: 458 / 344;
+  }
+
+  .gift-tile--trendy {
+    aspect-ratio: 343 / 344;
+  }
+
+  .gift-tile--wide {
+    aspect-ratio: 838 / 344;
+  }
+
+  .gift-tile--tall {
+    flex: none;
+    aspect-ratio: 588 / 646;
+  }
+
+  .gift-label {
+    font-size: 1rem;
+  }
+
+  .gift-caption {
+    flex-basis: auto;
+    padding-bottom: 0.5rem;
+  }
+}

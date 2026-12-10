@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
+
+.hero {
+  --brand: #6ebdf5;
+  --brand-dark: #55a9e6;
+  --ink: #111;
+  --panel: #f6f6f6;
+
+  font-family: "Montserrat", system-ui, sans-serif;
+  padding: 1.5rem 0;
+}
+
+.hero__frame {
+  position: relative;
+  background: var(--panel);
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero__slide {
+  min-height: 520px;
+}
+
+/* ---------- Copy ---------- */
+.hero__copy {
+  padding: 2rem 2rem 2rem clamp(1.5rem, 9vw, 8rem);
+}
+
+.hero__title {
+  max-width: 11em;
+  margin: 0 0 2.75rem;
+  color: var(--ink);
+  font-size: clamp(2.2rem, 4.6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.12;
+}
+
+.hero__cta,
+.hero__cta:active {
+  min-width: 208px;
+  padding: 1.15rem 1.5rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+/* ---------- Media ---------- */
+/* The chair fills the full height of the panel, like the design. */
+.hero__media {
+  position: relative;
+  align-self: stretch;
+  min-height: 520px;
+}
+
+.hero__image {
+  position: absolute;
+  right: clamp(0rem, 5vw, 6rem);
+  bottom: 0;
+  height: 90%;
+  width: auto;
+  max-width: none;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+/* ---------- Arrows ---------- */
+.hero__arrows {
+  position: absolute;
+  right: 4.5rem;
+  bottom: 2.25rem;
+  z-index: 2;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.hero__arrows button {
+  display: grid;
+  place-items: center;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.hero__arrows button:hover,
+.hero__arrows button:focus-visible {
+  color: var(--brand);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .hero__slide {
+    min-height: 0;
+  }
+  .hero__copy {
+    padding: 2.5rem 1.5rem 1rem;
+  }
+  .hero__title {
+    margin-bottom: 1.75rem;
+  }
+  .hero__media {
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 4rem;
+  }
+  .hero__image {
+    position: static;
+    height: auto;
+    width: auto;
+    max-width: 100%;
+    max-height: 340px;
+  }
+  .hero__arrows {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+}

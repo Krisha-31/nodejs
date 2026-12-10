@@ -1,0 +1,378 @@
+/* Best sellers - self-contained (no other CSS file needed) */
+
+.seller,
+.seller-modal {
+  --brand: #6ebdf5;
+  --brand-dark: #55a9e6;
+  --ink: #111;
+  --muted: #555;
+  --panel: #f5f5f5;
+
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.seller {
+  padding: 3.5rem 0 4rem;
+}
+
+.seller__title {
+  margin: 0 0 3.2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- Carousel ---------- */
+.seller__carousel {
+  --gap: 2.3rem;
+  --per-view: 4;
+
+  position: relative;
+  container-type: inline-size;
+}
+
+.seller__track {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.seller__track::-webkit-scrollbar {
+  display: none;
+}
+
+.seller__item {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Arrows sit outside the cards, level with the images */
+.seller__arrow {
+  position: absolute;
+  top: 40%;
+  top: calc(
+    (100cqw - (var(--per-view) - 1) * var(--gap)) / var(--per-view) / 2 + 0.75rem
+  );
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.seller__arrow--prev {
+  left: -1.6rem;
+}
+
+.seller__arrow--next {
+  right: -1.7rem;
+}
+
+.seller__arrow:hover,
+.seller__arrow:focus-visible {
+  color: var(--brand);
+}
+
+/* ---------- Card ---------- */
+.seller-card__media {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.seller-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seller-card__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+.seller-card__title {
+  display: -webkit-box;
+  margin: 2.3rem 0 0;
+  overflow: hidden;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.seller-card__title a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.seller-card__title a:hover {
+  color: var(--brand);
+}
+
+.seller-card__price {
+  margin: 0.8rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.seller-card__price del {
+  margin-right: 0.6rem;
+  color: #999;
+  font-weight: 400;
+}
+
+/* ---------- Hover row: "Add to cart" + heart + quick view ---------- */
+.seller-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  visibility: hidden;
+}
+
+.seller-card:hover .seller-card__actions,
+.seller-card:focus-within .seller-card__actions {
+  visibility: visible;
+}
+
+@media (hover: none) {
+  .seller-card__actions {
+    visibility: visible;
+  }
+}
+
+.seller-card__cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.seller-card__cart:hover:not(:disabled) {
+  color: var(--brand);
+}
+
+.seller-card__cart:disabled {
+  color: #999;
+  cursor: not-allowed;
+}
+
+.seller-card__icons {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.seller-card__icons button {
+  display: grid;
+  place-items: center;
+  padding: 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.seller-card__icons button:hover,
+.seller-card__icons button[aria-pressed="true"] {
+  color: var(--brand);
+}
+
+/* ---------- Quick view popup ---------- */
+.seller-modal__image {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.seller-modal__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seller-modal .seller-card__cart {
+  padding: 0.85rem 1.6rem;
+  border-radius: 3px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seller-modal .seller-card__cart:hover:not(:disabled) {
+  background: var(--brand-dark);
+  color: #fff;
+}
+
+.seller-modal .seller-card__cart:disabled {
+  background: #e3e3e3;
+  color: #888;
+}
+
+/* ---------- Delivery / pickup banners ---------- */
+.seller-services {
+  display: grid;
+  grid-template-columns: 963fr 463fr;
+  gap: clamp(0.75rem, 2.5vw, 37px);
+  margin-top: 3.5rem;
+}
+
+.service {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.service img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
+}
+
+.service__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Free delivery: light grey banner with a photo on the right */
+.service--delivery {
+  aspect-ratio: 963 / 119;
+  padding-left: 3.9%;
+  background: #f5f5f7;
+  color: var(--ink);
+}
+
+.service--delivery .service__lead {
+  font-size: clamp(0.95rem, 1.45vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.service--delivery .service__sub {
+  font-size: clamp(1.05rem, 1.65vw, 1.55rem);
+  line-height: 1.3;
+}
+
+/* Fast pickup: blue banner with a faint truck drawing */
+.service--pickup {
+  padding-left: 13.4%;
+  background: #70bdf3;
+  color: #fff;
+}
+
+.service--pickup .service__lead {
+  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  line-height: 1.3;
+}
+
+.service--pickup .service__sub {
+  margin-top: 0.15rem;
+  font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.service:hover .service__lead {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+/* Arrows move inside the carousel when there is no room outside */
+@media (max-width: 1199.98px) {
+  .seller__arrow {
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+  }
+  .seller__arrow--prev {
+    left: 0.4rem;
+  }
+  .seller__arrow--next {
+    right: 0.4rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .seller__carousel {
+    --per-view: 3;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .seller {
+    padding: 2.5rem 0 3rem;
+  }
+  .seller__carousel {
+    --per-view: 2;
+    --gap: 1rem;
+  }
+  .seller__title {
+    margin-bottom: 2rem;
+  }
+  .seller-card__title,
+  .seller-card__price,
+  .seller-card__cart {
+    font-size: 1rem;
+  }
+  .seller-card__title {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .seller-services {
+    grid-template-columns: 1fr;
+    margin-top: 2.5rem;
+  }
+  .service--delivery {
+    aspect-ratio: auto;
+    min-height: 110px;
+    padding: 1rem 1.25rem;
+  }
+  .service--delivery img {
+    opacity: 0.3;
+  }
+  .service--pickup {
+    min-height: 110px;
+    padding: 1rem 1.25rem;
+  }
+}

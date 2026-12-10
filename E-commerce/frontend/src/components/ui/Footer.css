@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+.site-footer {
+  --brand: #6ebdf5;
+  --brand-soft: #b9dffa;
+  --ink: #111;
+  --muted: #333;
+  --field-bg: #f8f8f8;
+
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink);
+  margin-top: 3.5rem;
+}
+
+/* ---------- Newsletter band ---------- */
+.subscribe-band {
+  background: var(--brand);
+  padding: 2rem 0;
+}
+
+.subscribe-band__text {
+  margin: 0;
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.subscribe-band__input {
+  height: 60px;
+  border: 0;
+  border-radius: 0;
+  background: var(--field-bg);
+  font-size: 1.05rem;
+  padding-left: 0.8rem;
+}
+
+.subscribe-band__input:focus {
+  background: var(--field-bg);
+  box-shadow: inset 0 0 0 2px #4a4a4a;
+}
+
+.subscribe-band__btn,
+.subscribe-band__btn:active {
+  height: 60px;
+  min-width: 205px;
+  border: 0;
+  border-radius: 0 3px 3px 0;
+  background: #4a4a4a;
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.subscribe-band__btn:hover,
+.subscribe-band__btn:focus {
+  background: #2e2e2e;
+  color: #fff;
+}
+
+/* ---------- Link columns ---------- */
+.footer-main {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.footer-heading {
+  margin: 0 0 1.6rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer-about {
+  max-width: 240px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li + li {
+  margin-top: 0.55rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--brand);
+}
+
+/* ---------- Copyright ---------- */
+.footer-bottom {
+  background: #f7f7f7;
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: 2.5rem;
+  bottom: 4rem;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: #fff;
+  font-size: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s, background 0.2s;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background: var(--brand);
+}
+
+@media (max-width: 991.98px) {
+  .subscribe-band__text {
+    text-align: left;
+  }
+  .footer-main {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .subscribe-band__btn {
+    min-width: 120px;
+  }
+  .back-to-top {
+    right: 1rem;
+    bottom: 1.5rem;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
