@@ -747,7 +747,7 @@ export const BLOG_POSTS = [
     date: 'MAY 09, 2019',
     commentsCount: 0,
     initialComments: [],
-    image: '/images/blog-1.jpg',
+    image: '/images/blog-1.jpeg',
     tags: [
       'Health and Beauty',
       'Accessories',
@@ -786,7 +786,7 @@ export const BLOG_POSTS = [
         text: 'Great selection and fast delivery on our last electronics order!',
       },
     ],
-    image: '/images/blog-2.jpg',
+    image: '/images/blog-2.jpeg',
     tags: [
       'Computers',
       'Office Products',
@@ -810,7 +810,7 @@ export const BLOG_POSTS = [
     date: 'MAY 09, 2019',
     commentsCount: 0,
     initialComments: [],
-    image: '/images/blog-3.jpg',
+    image: '/images/blog-3.jpeg',
     tags: [
       'Gift Baskets',
       'Home and Decor',
